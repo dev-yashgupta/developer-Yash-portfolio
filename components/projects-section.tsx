@@ -181,7 +181,7 @@ export function ProjectsSection() {
                       <Badge
                         key={techIndex}
                         variant="secondary"
-                        className="text-xs text-reveal"
+                        className="text-xs text-reveal bg-primary/20 text-foreground border border-primary/30"
                         style={{ "--stagger-delay": `${techIndex * 30}ms` } as React.CSSProperties}
                       >
                         {tech}
