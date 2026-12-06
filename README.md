@@ -43,7 +43,7 @@ npx skills add 21st-dev/skill
 Or use the CLI directly:
 
 ```bash
-npx @21st-dev/cli skills install --global
+npx @21st-dev/cli install-skill
 npx @21st-dev/cli login
 ```
 
