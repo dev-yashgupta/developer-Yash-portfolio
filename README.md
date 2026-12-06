@@ -1,31 +1,59 @@
 # Yash Gupta — Developer Portfolio
 
-A dark, editorial-style portfolio built with Next.js, React, Tailwind CSS, and Motion.
+An editorial-style developer portfolio built with Next.js 14, React, Tailwind CSS, Lucide icons, and Motion for React.
 
-## Getting started
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000 to view the site.
+Open http://localhost:3000.
 
 ## Motion
 
-The project uses Motion for React for page entrances, section reveals, and menu transitions.
+Motion is used for the hero reveal, navigation menu, and scroll-triggered section/card entrances. The project imports its React APIs from `motion/react`.
 
 ```bash
 npm install motion
 npx motion-ai
 ```
 
-Import animation APIs from `motion/react`.
+The Motion AI Kit installs the `/motion` skill and documentation MCP integration for a supported coding agent. Choose project-level installation when prompted. See the [Motion AI Kit guide](https://motion.dev/docs/ai-kit-install).
 
-## UI/UX workflow references
+## UI/UX Pro Max
 
-- [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — design-system generation and UI quality checks.
-- [21st.dev](https://21st.dev/) — discover React/shadcn components and adapt them to the portfolio's design tokens.
+For the UI design-system workflow, install the skill for Codex from the project root:
+
+```bash
+npx ui-ux-pro-max-cli init --ai codex
+```
+
+The portfolio direction and implementation rules are recorded in [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md). See the [UI/UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
+
+## 21st.dev components and agent skills
+
+Install the 21st.dev skills:
+
+```bash
+npx skills add 21st-dev/skill
+```
+
+Or use the CLI directly:
+
+```bash
+npx @21st-dev/cli skills install --global
+npx @21st-dev/cli login
+```
+
+Search the component library, inspect the real component code and dependencies, then adapt components to the existing design tokens rather than pasting unrelated styles. For example:
+
+```bash
+21st search "portfolio project card"
+```
+
+See [21st.dev](https://21st.dev/) and the [21st agent skills](https://github.com/21st-dev/skill).
 
 ## Build
 
@@ -33,4 +61,4 @@ Import animation APIs from `motion/react`.
 npm run build
 ```
 
-The portfolio includes sections for introduction, about, skills, selected work, experience, certifications, and contact.
+The contact form uses a `mailto:` handoff. It does not claim to send through a server-side form service.
