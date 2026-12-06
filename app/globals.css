@@ -109,3 +109,9 @@ body { background: var(--background); color: var(--foreground); font-family: Ari
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Keyboard focus remains visible without changing the visual language. */
+:where(a, button, input, textarea, select):focus-visible { outline: 2px solid #c6f36b; outline-offset: 3px; }
+.contact-field { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.035); transition: border-color .2s ease, background .2s ease; }
+.contact-field:focus { border-color: rgba(198,243,107,.65); background: rgba(198,243,107,.035); }
+.contact-field::placeholder { color: #687064; }

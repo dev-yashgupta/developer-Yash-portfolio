@@ -5,12 +5,12 @@ import { ArrowUpRight, Github } from "lucide-react"
 
 const projects = [
   {
-    title: "TikTok India",
+    title: "ShortX",
     category: "FULL-STACK",
     description: "A short-video sharing platform with account, profile, discovery, and notification experiences.",
     image: "/projects/tiktok-india.jpg",
     stack: ["React", "Node.js", "MongoDB", "JavaScript"],
-    href: "https://github.com/dev-yashgupta/TikTok-India",
+    href: "https://github.com/dev-yashgupta/short-x",
   },
   {
     title: "Sofia — AI Assistant",

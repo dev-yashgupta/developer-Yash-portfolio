@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "motion/react"
-import { Code2, Database, Cloud, BrainCircuit, Smartphone, Wrench } from "lucide-react"
+import { Code2, Database, Cloud, BrainCircuit, Smartphone } from "lucide-react"
 
 const groups = [
   { icon: Code2, title: "Frontend", tags: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"] },

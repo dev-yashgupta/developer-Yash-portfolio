@@ -1,13 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type FormEvent } from "react"
 import { motion } from "motion/react"
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Send } from "lucide-react"
 
 export function ContactSection() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" })
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const subject = encodeURIComponent(`Portfolio enquiry from ${formData.name}`)
     const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)
