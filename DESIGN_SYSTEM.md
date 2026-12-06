@@ -2,7 +2,14 @@
 
 ## Art direction
 
-**Editorial developer portfolio** — restrained, confident, technical, and human. The visual system uses deep green-black surfaces, warm off-white typography, and a single acid-lime accent. Avoid the previous mix of purple gradients, excessive glows, glass effects, and constant pulsing animations.
+**Creative developer field notes** — a personal, expressive portfolio that feels like a small digital studio rather than a generic résumé template. The visual language combines deep green-black surfaces, warm off-white typography, a sharp lime accent, editorial type, diagram-like details, and layered image treatment.
+
+The goal is not to add visual noise. Each unusual element should communicate something:
+- Interactive grid = curiosity and experimentation
+- Cut-corner portrait + orbit lines = a human profile with a technical point of view
+- Moving focus ticker = areas of practice and a sense of momentum
+- Oversized outlined type = editorial identity
+- Featured project layout = work shown with hierarchy, not a row of identical cards
 
 ## Tokens
 
@@ -18,26 +25,32 @@
 
 ## Layout and typography
 
-- Use a centered content width around 1280px with consistent horizontal gutters.
-- Use large, tightly tracked display headings and short uppercase monospace section labels.
-- Prefer generous vertical spacing and responsive two- or three-column grids.
-- Keep text measure comfortable; use muted color for supporting copy rather than reducing readability.
+- Use a centered content width around 1440px for the hero and 1280px for content sections.
+- Use oversized display type with tight tracking, one outlined line, and one accent line.
+- Use short uppercase monospace labels to create a field-notes / design-journal feel.
+- Prefer asymmetry, varied card sizes, and intentional overlaps over uniform card grids.
+- Preserve generous spacing, comfortable reading widths, and clear responsive hierarchy.
 
 ## Components
 
-- Navigation: fixed, compact, with an opaque blurred surface after scroll and a collapsible mobile menu.
-- Hero: statement-led heading, clear primary/secondary actions, social links, and a portrait card.
-- Project cards: one image, category, concise summary, technology labels, and a real GitHub destination. Do not render placeholder live-demo links.
+- Navigation: fixed compact navigation, indexed links, and a thin scroll progress line.
+- Hero: statement-led heading, pointer-reactive technical grid, cut-corner portrait, orbit lines, floating process chips, and a three-part focus row.
+- Ticker: accessible, duplicated horizontal focus strip that pauses on hover and disables movement under reduced-motion preferences.
+- Projects: a featured ShortX case-study card followed by four smaller project cards, with a pointer spotlight and real repository destinations.
 - Contact: clearly state that the form prepares an email via the visitor's mail application; no false server-submit success state.
-- Skills/certifications/experience: consistent borders, radius, typography, and spacing.
+- Skills/certifications/experience: use the same palette, quiet borders, and motion-reveal behavior.
 
 ## Motion and accessibility
 
-- Use Motion for meaningful entrances, scroll reveals, and menu transitions — not constant ambient animation.
-- Respect `prefers-reduced-motion` through Motion's reduced-motion hook where applicable and CSS fallbacks.
+- Use Motion for meaningful entrances, scroll progress, scroll reveals, and menu transitions — not constant ambient effects.
+- Apply `MotionConfig reducedMotion="user"` and use CSS fallbacks for the marquee.
 - Keep semantic landmarks, labelled controls, descriptive image alt text, visible keyboard focus, and usable touch targets.
-- Ensure mobile layouts do not depend on hover to reveal important content.
+- Important content remains visible on touch devices and does not depend on hover.
 
-## 21st.dev usage
+## 21st.dev references
 
-Treat 21st.dev as a component discovery source. Inspect component implementation and dependencies before adding it. Reuse this design system's tokens and avoid installing a component that introduces a competing visual language.
+- [Interactive Grid](https://21st.dev/@balick/components/interactive-grid) — pointer-reactive background grid, used as a design reference for the hero's lightweight CSS implementation.
+- [Spotlight Card](https://docs.21st.dev/@jahed/components/spotlight-card) — cursor-following light as a reference for the project's CSS radial spotlight.
+- [Marquee](https://21st.dev/@infiniterraetincelle/components/marquee) — edge-faded repeated motion as a reference for the focus ticker.
+
+The components are adapted to this portfolio's design tokens rather than imported wholesale. This keeps the interface cohesive and avoids extra runtime dependencies.

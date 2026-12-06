@@ -1,6 +1,6 @@
 # Yash Gupta — Developer Portfolio
 
-An editorial-style developer portfolio built with Next.js 14, React, Tailwind CSS, Lucide icons, and Motion for React.
+A creative-developer portfolio built with Next.js 14, React, Tailwind CSS, Lucide icons, and Motion for React.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ Open http://localhost:3000.
 
 ## Motion
 
-Motion is used for the hero reveal, navigation menu, and scroll-triggered section/card entrances. The project imports its React APIs from `motion/react`.
+Motion powers the hero reveal, scroll progress, mobile navigation transitions, and project/section entrances. The app imports React APIs from `motion/react` and uses `MotionConfig reducedMotion="user"` to respect accessibility preferences.
 
 ```bash
 npm install motion
@@ -30,30 +30,24 @@ For the UI design-system workflow, install the skill for Codex from the project 
 npx ui-ux-pro-max-cli init --ai codex
 ```
 
-The portfolio direction and implementation rules are recorded in [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md). See the [UI/UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
+The portfolio art direction and implementation rules are recorded in [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md). See the [UI UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
 
 ## 21st.dev components and agent skills
 
-Install the 21st.dev skills:
+Install the agent skills:
 
 ```bash
 npx skills add 21st-dev/skill
 ```
 
-Or use the CLI directly:
+Or install the verified skill pack globally:
 
 ```bash
-npx @21st-dev/cli install-skill
+npx @21st-dev/cli skills install --global
 npx @21st-dev/cli login
 ```
 
-Search the component library, inspect the real component code and dependencies, then adapt components to the existing design tokens rather than pasting unrelated styles. For example:
-
-```bash
-21st search "portfolio project card"
-```
-
-See [21st.dev](https://21st.dev/) and the [21st agent skills](https://github.com/21st-dev/skill).
+The current design references [Interactive Grid](https://21st.dev/@balick/components/interactive-grid), [Spotlight Card](https://docs.21st.dev/@jahed/components/spotlight-card), and [Marquee](https://21st.dev/@infiniterraetincelle/components/marquee). Their ideas are adapted to the portfolio's design tokens with lightweight CSS rather than importing unrelated styling or adding runtime dependencies.
 
 ## Build
 
