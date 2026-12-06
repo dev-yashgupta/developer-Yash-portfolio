@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { motion } from "motion/react"
 import { ArrowUpRight, Github } from "lucide-react"
 
@@ -46,7 +47,7 @@ const projects = [
   },
 ]
 
-function CardSpotlight({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function CardSpotlight({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <article
       className={`project-spotlight portfolio-card group relative overflow-hidden rounded-2xl ${className}`}
