@@ -1,111 +1,30 @@
 "use client"
-import { useState, useEffect, useRef } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Code, Database, Cloud, Brain, Sparkles } from "lucide-react"
+
+import { motion } from "motion/react"
+import { Code2, Database, Cloud, BrainCircuit, Smartphone } from "lucide-react"
+
+const groups = [
+  { icon: Code2, title: "Frontend", tags: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"] },
+  { icon: Database, title: "Backend", tags: ["Node.js", "Express", "Python", "Java", "REST APIs", "GraphQL"] },
+  { icon: Database, title: "Data & Storage", tags: ["MongoDB", "PostgreSQL", "MySQL", "Firebase", "Supabase", "Redis"] },
+  { icon: BrainCircuit, title: "AI & Data", tags: ["Gemini API", "Machine Learning", "NLP", "Computer Vision", "Data Science"] },
+  { icon: Smartphone, title: "App Development", tags: ["Flutter", "Dart", "React Native", "Android"] },
+  { icon: Cloud, title: "Tools & Cloud", tags: ["Git", "GitHub", "Docker", "AWS", "Vercel", "CI / CD"] },
+]
 
 export function SkillsSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const [isMounted, setIsMounted] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  const skillCategories = [
-    {
-      title: "Frontend Development",
-      icon: <Code className="h-5 w-5" />,
-      skills: ["React", "React Native", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "HTML5", "CSS3"],
-      color: "from-blue-500/20 to-cyan-500/20",
-    },
-    {
-      title: "Backend Development",
-      icon: <Database className="h-5 w-5" />,
-      skills: ["Node.js", "Express.js", "Python", "Java", "C", "C++", "REST APIs", "GraphQL"],
-      color: "from-green-500/20 to-emerald-500/20",
-    },
-    {
-      title: "Databases & Storage",
-      icon: <Database className="h-5 w-5" />,
-      skills: ["MongoDB", "MySQL", "PostgreSQL", "Redis", "Firebase"],
-      color: "from-orange-500/20 to-red-500/20",
-    },
-    {
-      title: "DevOps & Cloud",
-      icon: <Cloud className="h-5 w-5" />,
-      skills: ["Docker", "Git", "GitHub", "CI/CD", "AWS", "Vercel"],
-      color: "from-purple-500/20 to-pink-500/20",
-    },
-    {
-      title: "AI & Machine Learning",
-      icon: <Brain className="h-5 w-5" />,
-      skills: ["TensorFlow", "PyTorch", "NLP", "Computer Vision", "Deep Learning", "Data Science"],
-      color: "from-yellow-500/20 to-amber-500/20",
-    },
-    {
-      title: "Specializations",
-      icon: <Sparkles className="h-5 w-5" />,
-      skills: ["Blockchain", "Full-Stack Development", "App Development", "RPA", "Problem Solving"],
-      color: "from-indigo-500/20 to-violet-500/20",
-    },
-  ]
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.3 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="skills" ref={sectionRef} className="py-24 bg-muted/30 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-purple-500/5 z-0" />
-      <div className="absolute inset-0 bg-grid-white/5 z-0" />
-
-      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Skills & Technologies</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            A comprehensive toolkit for building modern, scalable, and intelligent applications
-          </p>
+    <section id="skills" className="bg-[#090b09] py-28">
+      <div className="section-shell">
+        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><p className="section-kicker mb-5">02 / The toolkit</p><h2 className="section-title">Tools of the trade<span className="text-lime-300">.</span></h2></div>
+          <p className="section-copy max-w-md text-sm">A flexible stack for taking ideas from first sketch to a working product.</p>
         </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => (
-            <div
-              key={index}
-              className={`group relative p-6 rounded-xl border border-border bg-gradient-to-br ${category.color} backdrop-blur-sm hover:border-primary/50 transition-all duration-300 hover:scale-105`}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  {category.icon}
-                </div>
-                <h3 className="text-lg font-semibold">{category.title}</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIndex) => (
-                  <Badge
-                    key={skillIndex}
-                    variant="secondary"
-                    className="px-3 py-1 text-xs bg-background/60 hover:bg-primary hover:text-primary-foreground transition-all cursor-default border border-border/50"
-                  >
-                    {skill}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group, index) => <motion.article key={group.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ delay: index * .06 }} className="portfolio-card rounded-2xl p-6">
+            <div className="mb-6 flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime-300/10 text-lime-300"><group.icon size={20}/></span><h3 className="font-semibold text-white">{group.title}</h3></div>
+            <div className="flex flex-wrap gap-2">{group.tags.map(tag => <span key={tag} className="rounded-full border border-white/10 bg-white/[.025] px-3 py-1.5 text-xs text-zinc-400">{tag}</span>)}</div>
+          </motion.article>)}
         </div>
       </div>
     </section>

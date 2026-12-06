@@ -1,121 +1,40 @@
 "use client"
 
-import type React from "react"
-import { useState, useEffect, useRef } from "react"
-import { Code, Lightbulb, Users, Zap } from "lucide-react"
+import { motion } from "motion/react"
+import { Code2, BrainCircuit, Users, Gauge } from "lucide-react"
+
+const values = [
+  { icon: Code2, title: "Engineering first", description: "Readable, maintainable software with the details handled properly." },
+  { icon: BrainCircuit, title: "Practical AI", description: "Using intelligent systems where they genuinely improve the experience." },
+  { icon: Users, title: "Built together", description: "Working openly, communicating clearly, and learning as a team." },
+  { icon: Gauge, title: "Thoughtful execution", description: "Responsive, accessible interfaces that feel fast and focused." },
+]
 
 export function AboutSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  const values = [
-    {
-      icon: Code,
-      title: "Clean Code",
-      description: "Writing maintainable, efficient code following best practices",
-    },
-    {
-      icon: Zap,
-      title: "AI Integration",
-      description: "Leveraging ML and AI to create intelligent solutions",
-    },
-    {
-      icon: Users,
-      title: "Collaboration",
-      description: "Strong team player with excellent communication skills",
-    },
-    {
-      icon: Lightbulb,
-      title: "Performance",
-      description: "Building fast, scalable, and responsive applications",
-    },
-  ]
-
   return (
-    <section id="about" ref={sectionRef} className="py-24 relative bg-background">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse floating-animation" />
-        <div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-pulse floating-animation"
-          style={{ animationDelay: "1s" }}
-        />
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-        <div className={`text-center mb-16 ${isVisible ? "fade-in-up" : "opacity-0"}`}>
-          <h2 className="text-4xl font-bold mb-4 text-foreground">About Me</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">
-            I'm a passionate full-stack developer with over 3 years of experience building modern web applications
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
-          <div className="space-y-6">
-            <div
-              className={`bg-card rounded-lg p-8 border border-border ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": "200ms" } as React.CSSProperties}
-            >
-              <img
-                src="https://avatars.githubusercontent.com/u/197498795?v=4"
-                alt="Yash Gupta"
-                className="w-32 h-32 rounded-full mx-auto mb-4 object-cover transition-all duration-300 hover:border-primary/40"
-              />
-              <h3 className="text-xl font-bold text-center mb-2 text-foreground">Yash Gupta</h3>
-              <p className="text-muted-foreground text-center">Software Engineer</p>
+    <section id="about" className="border-t border-white/[.07] bg-[#0c0f0b] py-28">
+      <div className="section-shell">
+        <div className="grid gap-14 lg:grid-cols-[.75fr_1.25fr]">
+          <div>
+            <p className="section-kicker mb-5">01 / A little about me</p>
+            <h2 className="section-title max-w-md">Curious mind.<br/><span className="text-lime-300">Builder’s mindset.</span></h2>
+          </div>
+          <div className="max-w-3xl">
+            <p className="text-xl leading-relaxed text-zinc-200 md:text-2xl">I’m Yash — a developer who enjoys moving between product thinking, clean engineering, and emerging technology.</p>
+            <p className="section-copy mt-6 text-base">Currently pursuing a Master of Computer Applications at Chandigarh University, I enjoy building useful products across full-stack development, AI, and mobile experiences. I care about turning ambitious ideas into clear, usable software — and learning something new with every build.</p>
+            <div className="mt-9 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-[.16em] text-zinc-400">
+              <span className="rounded-full border border-white/10 px-4 py-2">Full-stack development</span>
+              <span className="rounded-full border border-white/10 px-4 py-2">AI-powered products</span>
+              <span className="rounded-full border border-white/10 px-4 py-2">Mobile experiences</span>
             </div>
           </div>
-
-          <div className="space-y-4">
-            <p
-              className={`text-foreground leading-relaxed ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": "400ms" } as React.CSSProperties}
-            >
-              I'm a passionate Software Engineer and AI Innovator with expertise in Artificial Intelligence, Blockchain,
-              Web Development, App Development, and Full-stack Development. I love working with cutting-edge
-              technologies and am always eager to learn and explore new possibilities.
-            </p>
-            <p
-              className={`text-muted-foreground leading-relaxed ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": "600ms" } as React.CSSProperties}
-            >
-              Currently pursuing Master in Computer Application at Chandigarh University. My journey includes building
-              diverse projects from TikTok India clone to AI assistants like Sofia, and developing platforms for social
-              causes like Basti Ki Pathshala Foundation. I believe in creating solutions that make a real impact.
-            </p>
-          </div>
         </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {values.map((value, index) => (
-            <div
-              key={index}
-              className={`text-center space-y-3 ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": `${800 + index * 100}ms` } as React.CSSProperties}
-            >
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary">
-                <value.icon className="h-6 w-6" />
-              </div>
-              <h4 className="font-semibold text-foreground">{value.title}</h4>
-              <p className="text-sm text-muted-foreground">{value.description}</p>
-            </div>
-          ))}
+        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((value, index) => <motion.article key={value.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .45, delay: index * .07 }} className="portfolio-card rounded-2xl p-6">
+            <value.icon className="mb-8 text-lime-300" size={22}/>
+            <h3 className="text-lg font-semibold text-white">{value.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-zinc-400">{value.description}</p>
+          </motion.article>)}
         </div>
       </div>
     </section>

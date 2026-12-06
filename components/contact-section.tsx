@@ -1,199 +1,66 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Send, Github, Linkedin } from "lucide-react"
+import { useState, type FormEvent } from "react"
+import { motion } from "motion/react"
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Send } from "lucide-react"
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  })
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" })
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission here
-    console.log("Form submitted:", formData)
-    // Reset form
-    setFormData({ name: "", email: "", message: "" })
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const subject = encodeURIComponent(`Portfolio enquiry from ${formData.name}`)
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)
+    window.location.href = `mailto:yashgupta9437@gmail.com?subject=${subject}&body=${body}`
   }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }))
-  }
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "yashgupta9437@gmail.com",
-      href: "mailto:yashgupta9437@gmail.com",
-    },
-    {
-      icon: Phone,
-      label: "HackerRank",
-      value: "@yashgupta9437",
-      href: "https://www.hackerrank.com/profile/yashgupta9437",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "India",
-      href: "#",
-    },
-  ]
-
-  const socialLinks = [
-    {
-      icon: Github,
-      label: "GitHub",
-      href: "https://github.com/developer-yashgupta",
-      color: "hover:text-gray-900 dark:hover:text-gray-100",
-    },
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/developer-yash/",
-      color: "hover:text-blue-600",
-    },
-    {
-      icon: Mail,
-      label: "Email",
-      href: "mailto:yashgupta9437@gmail.com",
-      color: "hover:text-red-500",
-    },
-  ]
 
   return (
-    <section id="contact" className="py-20 bg-muted/20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Get In Touch</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">
-            Have a project in mind or want to collaborate? I'd love to hear from you!
-          </p>
+    <section id="contact" className="border-t border-white/[.07] bg-[#090b09] py-28">
+      <div className="section-shell">
+        <div className="mb-14">
+          <p className="section-kicker mb-5">06 / Start a conversation</p>
+          <h2 className="section-title max-w-3xl">Have something good<br/>in <span className="text-lime-300">mind?</span></h2>
+          <p className="section-copy mt-6 max-w-xl text-sm">Have a project, an opportunity, or an idea worth exploring? Send a note — I’d be glad to connect.</p>
         </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <Card className="glass-card border-0">
-              <CardHeader>
-                <CardTitle className="text-2xl">Let's Connect</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <p className="text-muted-foreground leading-relaxed">
-                  I'm always open to discussing new opportunities, interesting projects, or just having a chat about
-                  technology and innovation. Feel free to reach out!
-                </p>
-
-                <div className="space-y-4">
-                  {contactInfo.map((info, index) => (
-                    <a
-                      key={index}
-                      href={info.href}
-                      className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <info.icon className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-medium">{info.label}</p>
-                        <p className="text-muted-foreground text-sm">{info.value}</p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-
-                <div className="pt-6 border-t border-border/50">
-                  <p className="font-medium mb-4">Follow me on social media</p>
-                  <div className="flex gap-4">
-                    {socialLinks.map((social, index) => (
-                      <a
-                        key={index}
-                        href={social.href}
-                        className={`w-10 h-10 bg-muted rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 ${social.color}`}
-                        aria-label={social.label}
-                      >
-                        <social.icon className="h-5 w-5" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Contact Form */}
-          <Card className="glass-card border-0">
-            <CardHeader>
-              <CardTitle className="text-2xl">Send a Message</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium">
-                    Name
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your full name"
-                    required
-                    className="bg-background/50"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium">
-                    Email
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="your.email@example.com"
-                    required
-                    className="bg-background/50"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="message" className="text-sm font-medium">
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell me about your project or just say hello!"
-                    rows={5}
-                    required
-                    className="bg-background/50 resize-none"
-                  />
-                </div>
-
-                <Button type="submit" className="w-full group">
-                  <Send className="mr-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  Send Message
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+        <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
+          <motion.aside initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="portfolio-card rounded-2xl p-7 md:p-8">
+            <p className="font-mono text-[10px] uppercase tracking-[.2em] text-zinc-500">Contact details</p>
+            <a href="mailto:yashgupta9437@gmail.com" className="mt-5 flex items-center gap-3 text-base text-white transition hover:text-lime-300"><Mail className="text-lime-300" size={18}/>yashgupta9437@gmail.com</a>
+            <p className="mt-5 flex items-center gap-3 text-sm text-zinc-400"><MapPin className="text-lime-300" size={18}/>India</p>
+            <div className="my-8 h-px bg-white/10"/>
+            <p className="mb-4 text-sm text-zinc-400">Elsewhere on the web</p>
+            <div className="flex gap-3">
+              <a aria-label="GitHub" href="https://github.com/dev-yashgupta" target="_blank" rel="noreferrer" className="social-link"><Github size={18}/></a>
+              <a aria-label="LinkedIn" href="https://www.linkedin.com/in/developer-yash/" target="_blank" rel="noreferrer" className="social-link"><Linkedin size={18}/></a>
+              <a aria-label="Email" href="mailto:yashgupta9437@gmail.com" className="social-link"><Mail size={18}/></a>
+            </div>
+            <div className="mt-10 rounded-xl border border-lime-300/15 bg-lime-300/[.045] p-4">
+              <span className="flex items-center gap-2 text-xs font-medium text-lime-200"><span className="h-2 w-2 rounded-full bg-lime-300"/>Open to opportunities</span>
+              <p className="mt-2 text-xs leading-5 text-zinc-500">For collaborations, internships, and interesting engineering challenges.</p>
+            </div>
+          </motion.aside>
+          <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: .08 }} className="portfolio-card rounded-2xl p-7 md:p-8">
+            <h3 className="text-xl font-semibold text-white">Send a message</h3>
+            <p className="mt-2 text-sm text-zinc-500">This opens your email app with the message already filled in.</p>
+            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="block text-xs font-medium text-zinc-400">Your name
+                  <input name="name" value={formData.name} onChange={event => setFormData({ ...formData, name: event.target.value })} required autoComplete="name" placeholder="Name" className="contact-field mt-2 w-full rounded-xl px-4 py-3 text-sm text-white outline-none"/>
+                </label>
+                <label className="block text-xs font-medium text-zinc-400">Email address
+                  <input name="email" type="email" value={formData.email} onChange={event => setFormData({ ...formData, email: event.target.value })} required autoComplete="email" placeholder="you@example.com" className="contact-field mt-2 w-full rounded-xl px-4 py-3 text-sm text-white outline-none"/>
+                </label>
+              </div>
+              <label className="block text-xs font-medium text-zinc-400">Your message
+                <textarea name="message" value={formData.message} onChange={event => setFormData({ ...formData, message: event.target.value })} required rows={5} placeholder="Tell me a little about what you have in mind..." className="contact-field mt-2 w-full resize-y rounded-xl px-4 py-3 text-sm text-white outline-none"/>
+              </label>
+              <button type="submit" className="lime-button inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold">Prepare email <Send size={15}/></button>
+            </form>
+          </motion.div>
+        </div>
+        <div className="mt-20 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-zinc-600 sm:flex-row">
+          <span>© {new Date().getFullYear()} Yash Gupta. All rights reserved.</span>
+          <a href="#home" className="inline-flex items-center gap-2 transition hover:text-lime-300">Back to top <ArrowUpRight size={13}/></a>
         </div>
       </div>
     </section>
