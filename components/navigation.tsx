@@ -1,141 +1,46 @@
 "use client"
 
-import type React from "react"
+import { useEffect, useState } from "react"
+import { Menu, X, ArrowUpRight } from "lucide-react"
+import { motion, AnimatePresence } from "motion/react"
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Moon, Sun, Menu, X } from "lucide-react"
-import { useTheme } from "@/components/theme-provider"
+const navItems = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Stack" },
+  { href: "#projects", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+]
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  const navItems = [
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-    { href: "#projects", label: "Projects" },
-    { href: "#experience", label: "Experience" },
-    { href: "#contact", label: "Contact" },
-  ]
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault()
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" })
-      setIsMobileMenuOpen(false)
-    }
-  }
-
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark")
-  }
-
-  // Don't render theme toggle until mounted to prevent hydration mismatch
-  if (!mounted) {
-    return null
-  }
-
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        isScrolled ? "ai-glass-card shadow-lg backdrop-blur-md" : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <a
-          href="#"
-          className="text-xl font-bold hover:scale-105 transition-transform duration-300 text-primary hover:text-primary/80"
-          style={{
-            background: "linear-gradient(45deg, var(--color-primary), #a855f7)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            color: "var(--color-primary)", // Fallback color
-          }}
-        >
-          Yash Gupta
+    <motion.header initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .5 }} className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-white/10 bg-[#090b09]/85 shadow-2xl shadow-black/20 backdrop-blur-xl" : "bg-transparent"}`}>
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+        <a href="#home" className="group flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime-300 font-mono text-sm font-bold text-black transition-transform group-hover:rotate-6">YG</span>
+          <span className="text-sm font-semibold tracking-tight text-white">Yash Gupta<span className="text-lime-300">.</span></span>
         </a>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className="text-foreground hover:text-primary transition-all duration-300 hover:scale-105 relative group"
-            >
-              {item.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-            </a>
-          ))}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            className="relative overflow-hidden hover:scale-110 transition-all duration-300 hover:bg-primary/10 text-foreground"
-          >
-            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all duration-500 dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all duration-500 dark:rotate-0 dark:scale-100" />
-          </Button>
+        <div className="hidden items-center gap-8 md:flex">
+          {navItems.map((item) => <a key={item.href} href={item.href} className="nav-link">{item.label}</a>)}
+          <a href="mailto:yashgupta9437@gmail.com" className="lime-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold">Let’s connect <ArrowUpRight size={14}/></a>
         </div>
-
-        {/* Mobile Navigation */}
-        <div className="md:hidden flex items-center space-x-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            className="hover:scale-110 transition-all duration-300 text-foreground"
-          >
-            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all duration-500 dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all duration-500 dark:rotate-0 dark:scale-100" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="hover:scale-110 transition-all duration-300 text-foreground"
-          >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
-        </div>
-      </div>
-
-      <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${
-          isMobileMenuOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="ai-glass-card border-t border-border/50 backdrop-blur-md">
-          <div className="container mx-auto px-4 py-4 space-y-4">
-            {navItems.map((item, index) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`block text-foreground hover:text-primary transition-all duration-300 hover:translate-x-2 fade-in-up stagger-animation`}
-                style={{ "--stagger-delay": `${index * 50}ms` } as React.CSSProperties}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </nav>
+        <button className="rounded-full border border-white/10 p-2 text-white md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X size={19}/> : <Menu size={19}/>}</button>
+      </nav>
+      <AnimatePresence>
+        {open && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-white/10 bg-[#090b09]/95 px-5 backdrop-blur-xl md:hidden">
+          <div className="flex flex-col gap-1 py-4">{navItems.map(item => <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm text-zinc-300 hover:bg-white/5 hover:text-lime-300">{item.label}</a>)}</div>
+        </motion.div>}
+      </AnimatePresence>
+    </motion.header>
   )
 }

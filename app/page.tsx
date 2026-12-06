@@ -9,7 +9,7 @@ import { Navigation } from "@/components/navigation"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    <main className="min-h-screen overflow-hidden bg-background text-foreground">
       <Navigation />
       <HeroSection />
       <AboutSection />
@@ -18,8 +18,8 @@ export default function Home() {
       <ExperienceSection />
       <CertificationsSection />
       <ContactSection />
-      <footer className="py-8 text-center text-muted-foreground border-t border-border/50">
-        <p>&copy; 2024 Yash Gupta. All rights reserved.</p>
+      <footer className="border-t border-white/10 px-4 py-8 text-center text-sm text-muted-foreground">
+        <p>© {new Date().getFullYear()} Yash Gupta. Designed & built with intention.</p>
       </footer>
     </main>
   )

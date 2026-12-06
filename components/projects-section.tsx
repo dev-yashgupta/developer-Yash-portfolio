@@ -1,126 +1,38 @@
 "use client"
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ExternalLink, Github, Cpu, Brain, Zap } from "lucide-react"
+import { motion } from "motion/react"
+import { ArrowUpRight, Github } from "lucide-react"
+
+const projects = [
+  { title: "TradeX", category: "AI / FINTECH", description: "An AI-assisted crypto trading platform concept focused on market scanning, strategy workflows, and a real-time dashboard.", image: "/blockchain-analytics-dashboard-with-cryptocurrency.jpg", stack: ["Python", "Gemini API", "Binance", "WebSockets"], href: "https://github.com/dev-yashgupta" },
+  { title: "JanDrishti AI", category: "CIVIC TECH / AI", description: "An AI-powered civic intelligence concept designed to help make community issues easier to understand and act on.", image: "/3d-neural-network-visualization-with-nodes-and-con.jpg", stack: ["Flutter", "Supabase", "AI"], href: "https://github.com/dev-yashgupta" },
+  { title: "Sofia — AI Assistant", category: "AI / PRODUCT", description: "A personal AI assistant concept for technical research, programming support, and cybersecurity-focused exploration.", image: "/projects/sofia-ai.jpg", stack: ["Python", "NLP", "AI"], href: "https://github.com/dev-yashgupta/Sofia---Advanced-AI-Assistant" },
+  { title: "Basti Ki Pathshala", category: "SOCIAL IMPACT", description: "A responsive web platform supporting education and community initiatives through clear digital experiences.", image: "/projects/basti-pathshala.jpg", stack: ["Node.js", "Express", "MongoDB"], href: "https://github.com/dev-yashgupta/Basti-Ki-Pathshala-Foundation" },
+  { title: "PulseFlow", category: "DATA / ANALYTICS", description: "An analytics platform concept connecting employee wellbeing signals with business outcomes and team performance.", image: "/projects/pulseflow.jpg", stack: ["Next.js", "TypeScript", "Analytics"], href: "https://github.com/dev-yashgupta/pulseFlow" },
+  { title: "TikTok India UI", category: "WEB / EXPERIENCE", description: "A short-video product and landing-page exploration focused on discovery, profiles, and a responsive interface.", image: "/projects/tiktok-india.jpg", stack: ["React", "Node.js", "MongoDB"], href: "https://github.com/dev-yashgupta/TikTok-India" },
+]
 
 export function ProjectsSection() {
-  const [hoveredProject, setHoveredProject] = useState<number | null>(null)
-
-  const projects = [
-    {
-      title: "TikTok India",
-      description:
-        "A new platform for short video sharing with login, profile, discovery, and notification features. Created a vibrant platform for short video sharing, integrating multiple features and ensuring a seamless user experience.",
-      image: "/projects/tiktok-india.jpg",
-      technologies: ["JavaScript", "Node.js", "MongoDB", "React"],
-      github: "https://github.com/developer-yashgupta/TikTok-India",
-      demo: "#",
-      icon: <Zap className="h-6 w-6" />,
-      category: "Full-Stack",
-    },
-    {
-      title: "Sofia - Advanced AI Assistant",
-      description:
-        "Sofia is your personalized AI assistant with deep expertise in cybersecurity, programming, and technical research. An intelligent system designed to help with complex technical challenges.",
-      image: "/projects/sofia-ai.jpg",
-      technologies: ["Python", "AI/ML", "NLP"],
-      github: "https://github.com/developer-yashgupta/Sofia---Advanced-AI-Assistant",
-      demo: "#",
-      icon: <Brain className="h-6 w-6" />,
-      category: "AI/ML",
-    },
-    {
-      title: "Basti Ki Pathshala Foundation",
-      description:
-        "A comprehensive web platform for the Basti Ki Pathshala Foundation, dedicated to providing quality learning opportunities for children in slum communities across India. Modern, responsive web platform with donation and volunteer features.",
-      image: "/projects/basti-pathshala.jpg",
-      technologies: ["EJS", "Node.js", "Express", "MongoDB"],
-      github: "https://github.com/developer-yashgupta/Basti-Ki-Pathshala-Foundation",
-      demo: "#",
-      icon: <Cpu className="h-6 w-6" />,
-      category: "Social Impact",
-    },
-    {
-      title: "TikTok India Landing Page",
-      description:
-        "TikTok India Create, Share, and Connect - A modern landing page showcasing the platform's features and capabilities with beautiful design.",
-      image: "/projects/tiktok-landing.jpg",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      github: "https://github.com/developer-yashgupta/Tiktok-India-landing-page",
-      demo: "#",
-      icon: <Zap className="h-6 w-6" />,
-      category: "Web Design",
-    },
-    {
-      title: "PulseFlow",
-      description:
-        "PulseFlow is an AI-powered analytics platform that connects employee wellbeing with business outcomes, predicting burnout and optimizing team performance in real-time.",
-      image: "/projects/pulseflow.jpg",
-      technologies: ["TypeScript", "Next.js", "AI/ML", "Analytics"],
-      github: "https://github.com/developer-yashgupta/pulseFlow",
-      demo: "#",
-      icon: <Brain className="h-6 w-6" />,
-      category: "AI Analytics",
-    },
-  ]
-
   return (
-    <section id="projects" className="py-24 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-white/5 z-0" />
-
-      <div className="container mx-auto px-4 max-w-6xl relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Featured Projects</h2>
-          <p className="text-muted-foreground text-lg">
-            A selection of recent projects showcasing my expertise in full-stack development and AI
-          </p>
+    <section id="projects" className="border-y border-white/[.07] bg-[#0c0f0b] py-28">
+      <div className="section-shell">
+        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><p className="section-kicker mb-5">03 / Selected work</p><h2 className="section-title">Ideas into <span className="text-lime-300">reality.</span></h2></div>
+          <a href="https://github.com/dev-yashgupta" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-lime-300">More on GitHub <ArrowUpRight size={16}/></a>
         </div>
-
-        <div className="space-y-12">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="group bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all"
-            >
-              <div className="grid md:grid-cols-5 gap-0">
-                <div className="md:col-span-2 relative overflow-hidden bg-muted">
-                  <Badge className="absolute top-4 left-4 z-10 bg-primary">{project.category}</Badge>
-                  <img
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    className="w-full h-64 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="md:col-span-3 p-8 space-y-4">
-                  <h3 className="text-2xl font-bold">{project.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, techIndex) => (
-                      <Badge key={techIndex} variant="secondary" className="text-xs">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                  <div className="flex gap-3 pt-2">
-                    <Button size="sm" variant="outline" className="gap-2 bg-transparent" asChild>
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="h-4 w-4" />
-                        Live Demo
-                      </a>
-                    </Button>
-                    <Button size="sm" variant="ghost" className="gap-2" asChild>
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="h-4 w-4" />
-                        Code
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-              </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {projects.map((project, index) => <motion.article key={project.title} initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .5, delay: (index % 2) * .08 }} className="portfolio-card group overflow-hidden rounded-2xl">
+            <div className="relative aspect-[16/9] overflow-hidden bg-[#151a13]">
+              <img src={project.image} alt={`${project.title} preview`} loading="lazy" className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"/>
+              <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 font-mono text-[9px] tracking-[.16em] text-lime-200 backdrop-blur">{project.category}</span>
+              <a aria-label={`View ${project.title} on GitHub`} href={project.href} target="_blank" rel="noreferrer" className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-lime-300 text-black transition hover:scale-110"><ArrowUpRight size={18}/></a>
             </div>
-          ))}
+            <div className="p-6 md:p-7">
+              <div className="flex items-start justify-between gap-4"><h3 className="text-2xl font-semibold tracking-tight text-white">{project.title}</h3><Github className="mt-1 shrink-0 text-zinc-500" size={18}/></div>
+              <p className="mt-3 min-h-[72px] text-sm leading-6 text-zinc-400">{project.description}</p>
+              <div className="mt-6 flex flex-wrap gap-2">{project.stack.map(item => <span key={item} className="font-mono text-[10px] text-zinc-500">{item}</span>)}</div>
+            </div>
+          </motion.article>)}
         </div>
       </div>
     </section>
