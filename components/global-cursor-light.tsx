@@ -40,5 +40,5 @@ export function GlobalCursorLight() {
     }
   }, [])
 
-  return <div className="site-cursor-light" aria-hidden="true" />
+  return (\n    <div className="site-cursor-light" aria-hidden="true">\n      <span className="site-cursor-ring" />\n      <span className="site-cursor-dot" />\n    </div>\n  )
 }

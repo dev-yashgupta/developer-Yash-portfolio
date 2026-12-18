@@ -32,4 +32,4 @@ Creative developer field notes with an engineering-first content hierarchy. Deep
 
 ## Motion and accessibility
 
-Use Motion for hero entrances, scroll reveals, and mobile navigation. A site-wide lime cursor spotlight follows fine-pointer movement across every section; project cards retain their local spotlight. Keep pointer effects subtle. Respect `prefers-reduced-motion` via `MotionConfig reducedMotion="user"` and CSS fallbacks. Keep keyboard focus visible and all important content available without hover.
+Use Motion for hero entrances, scroll reveals, and mobile navigation. A high-contrast electric-blue cursor spotlight follows fine-pointer movement across every section, with a visible outlined tracking ring and bright center dot. Project cards use the same blue spotlight locally while lime remains reserved for the UI accent. Keep pointer effects subtle. Respect `prefers-reduced-motion` via `MotionConfig reducedMotion="user"` and CSS fallbacks. Keep keyboard focus visible and all important content available without hover.
