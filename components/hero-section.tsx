@@ -65,7 +65,7 @@ export function HeroSection() {
 
           <motion.div initial={reduceMotion ? false : { opacity: 0, scale: .92, rotate: 5, y: 24 }} animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }} transition={{ duration: .85, delay: .2, type: "spring", stiffness: 75, damping: 18 }} className="hero-portrait-shell relative">
             <div className="hero-portrait-window relative overflow-hidden">
-              <img src="/software-engineer-headshot.png" alt="Yash Gupta — Software Engineer" className="hero-portrait-image absolute inset-0 h-full w-full object-cover" />
+              <img src="/yash-gupta-profile.webp" alt="Yash Gupta — Software Engineer" className="hero-portrait-image absolute inset-0 h-full w-full object-cover" />
               <div className="hero-portrait-wash absolute inset-0" />
               <div className="hero-portrait-topline absolute left-5 right-5 top-5 flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-2 font-mono text-[9px] uppercase tracking-[.16em] text-white backdrop-blur"><Sparkles size={12} className="text-lime-300"/> Engineering with purpose</span>
