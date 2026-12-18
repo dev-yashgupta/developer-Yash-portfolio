@@ -344,3 +344,26 @@ body { background: var(--background); color: var(--foreground); font-family: Ari
 .contact-field { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.035); transition: border-color .2s ease, background .2s ease; }
 .contact-field:focus { border-color: rgba(198,243,107,.65); background: rgba(198,243,107,.035); }
 .contact-field::placeholder { color: #687064; }
+
+/* Site-wide cursor spotlight: a soft lime light follows the pointer over every section. */
+.site-cursor-light {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: var(--site-cursor-opacity, 0);
+  background: radial-gradient(
+    460px circle at var(--site-cursor-x, -1000px) var(--site-cursor-y, -1000px),
+    rgba(198, 243, 107, .105) 0%,
+    rgba(198, 243, 107, .045) 34%,
+    rgba(198, 243, 107, .012) 56%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  transition: opacity .22s ease;
+  will-change: opacity, background;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .site-cursor-light { display: none; }
+}
