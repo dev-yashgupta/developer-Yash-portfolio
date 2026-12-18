@@ -8,11 +8,13 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-geist-sans", display
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" })
 
 export const metadata: Metadata = {
-  title: "Yash Gupta — Full-Stack Developer & AI Builder",
-  description: "Portfolio of Yash Gupta: full-stack development, AI-powered products, and thoughtful digital experiences.",
+  metadataBase: new URL("https://developer-yashgupta.vercel.app"),
+  title: "Yash Gupta — Software Engineer | Full-Stack, Backend APIs & Applied AI",
+  description: "Yash Gupta is a Software Engineer and MCA candidate focused on backend APIs, full-stack applications, and fault-tolerant AI systems.",
   openGraph: {
-    title: "Yash Gupta — Developer & AI Builder",
-    description: "I build thoughtful digital experiences for the real world.",
+    title: "Yash Gupta — Software Engineer",
+    description: "Backend APIs, full-stack engineering, and applied AI.",
+    url: "https://developer-yashgupta.vercel.app",
     type: "website",
   },
 }

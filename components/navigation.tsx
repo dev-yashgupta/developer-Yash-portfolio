@@ -6,10 +6,10 @@ import { motion, AnimatePresence, useScroll, useSpring } from "motion/react"
 
 const navItems = [
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Stack" },
-  { href: "#projects", label: "Work" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "#recognition", label: "Recognition" },
 ]
 
 export function Navigation() {
@@ -32,15 +32,11 @@ export function Navigation() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
           <a href="#home" className="group flex items-center gap-3">
             <span className="nav-monogram flex h-10 w-10 items-center justify-center rounded-xl font-mono text-sm font-bold text-black transition-transform group-hover:-rotate-6">YG</span>
-            <span className="text-sm font-semibold tracking-tight text-white">Yash Gupta<span className="text-lime-300">.</span><small className="ml-2 hidden font-mono text-[8px] font-normal uppercase tracking-[.2em] text-zinc-600 lg:inline">Developer / AI</small></span>
+            <span className="text-sm font-semibold tracking-tight text-white">Yash Gupta<span className="text-lime-300">.</span><small className="ml-2 hidden font-mono text-[8px] font-normal uppercase tracking-[.2em] text-zinc-600 lg:inline">Software Engineer</small></span>
           </a>
-          <div className="hidden items-center gap-8 md:flex">
-            {navItems.map((item, index) => (
-              <a key={item.href} href={item.href} className="nav-link group relative">
-                <span className="nav-link-index">0{index + 1}</span>{item.label}
-              </a>
-            ))}
-            <a href="mailto:yashgupta9437@gmail.com" className="lime-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold">Let’s connect <ArrowUpRight size={14}/></a>
+          <div className="hidden items-center gap-7 md:flex">
+            {navItems.map((item, index) => <a key={item.href} href={item.href} className="nav-link group relative"><span className="nav-link-index">0{index + 1}</span>{item.label}</a>)}
+            <a href="mailto:yashgupta.exe@gmail.com" className="lime-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold">Contact <ArrowUpRight size={14}/></a>
           </div>
           <button className="rounded-full border border-white/10 p-2 text-white md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={19}/> : <Menu size={19}/>}</button>
         </nav>
