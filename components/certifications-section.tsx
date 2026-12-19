@@ -1,151 +1,43 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Award, ExternalLink } from "lucide-react"
+"use client"
+
+import { motion } from "motion/react"
+import { Award, Code2, ShieldCheck, BrainCircuit, Cloud } from "lucide-react"
+
+const credentials = [
+  { icon: Cloud, category: "CLOUD / AI", name: "AWS Academy Graduate", detail: "Generative AI Foundations" },
+  { icon: BrainCircuit, category: "AI / ENGINEERING", name: "Intel Digital Readiness Program", detail: "AI for Future Workforce" },
+  { icon: Code2, category: "DEVELOPER TOOLS", name: "Claude Code in Action", detail: "Anthropic" },
+  { icon: BrainCircuit, category: "AI / DATA", name: "Introduction to Natural Language Processing", detail: "NLP foundations" },
+  { icon: BrainCircuit, category: "AI / DATA", name: "Computer Vision 101", detail: "Computer vision fundamentals" },
+  { icon: BrainCircuit, category: "AI / DATA", name: "Introduction to Data Science", detail: "Data science foundations" },
+  { icon: BrainCircuit, category: "AI / DATA", name: "Artificial Intelligence Primer", detail: "AI fundamentals" },
+  { icon: ShieldCheck, category: "CYBERSECURITY", name: "CyberPeace First Responders & Myth Busters", detail: "Deepfake and misinformation mitigation" },
+  { icon: ShieldCheck, category: "CYBERSECURITY", name: "CyberStrike Capture the Flag", detail: "Cybersecurity challenge" },
+  { icon: Code2, category: "ENGINEERING", name: "Code.js Workshop", detail: "Developer workshop" },
+]
 
 export function CertificationsSection() {
-  const certifications = [
-    {
-      name: "Introduction to AI (25GPA104)",
-      issuer: "Chandigarh University - Advance Credit Program",
-      date: "2025",
-      image: "/certifications/acp-ai.jpg",
-      credentialId: "ACP-L1-P1",
-      skills: ["Artificial Intelligence", "Machine Learning", "AI Fundamentals"],
-    },
-    {
-      name: "Basics of Java Programming (25GPA105)",
-      issuer: "Chandigarh University - Advance Credit Program",
-      date: "2025",
-      image: "/certifications/acp-java.jpg",
-      credentialId: "ACP-L1-P2",
-      skills: ["Java", "Programming", "OOP"],
-    },
-    {
-      name: "Badminton (25GPA201)",
-      issuer: "Chandigarh University - Advance Credit Program",
-      date: "2025",
-      image: "/certifications/acp-badminton.jpg",
-      credentialId: "ACP-L1-P3",
-      skills: ["Sports", "Physical Education", "Badminton"],
-    },
-    {
-      name: "Introduction to Data Science",
-      issuer: "Wingspan",
-      date: "October 2025",
-      image: "/certifications/wingspan-ds.jpg",
-      credentialId: "Wingspan-DS-2025",
-      skills: ["Data Science", "Analytics", "Data Analysis"],
-    },
-    {
-      name: "Introduction to Natural Language Processing",
-      issuer: "Wingspan",
-      date: "October 2025",
-      image: "/certifications/wingspan-nlp.jpg",
-      credentialId: "Wingspan-NLP-2025",
-      skills: ["NLP", "Text Processing", "AI"],
-    },
-    {
-      name: "Introduction to Artificial Intelligence",
-      issuer: "Wingspan",
-      date: "October 2025",
-      image: "/certifications/wingspan-ai.jpg",
-      credentialId: "Wingspan-AI-2025",
-      skills: ["AI", "Machine Learning", "Neural Networks"],
-    },
-    {
-      name: "Introduction to Deep Learning",
-      issuer: "Wingspan",
-      date: "October 2025",
-      image: "/certifications/wingspan-dl.jpg",
-      credentialId: "Wingspan-DL-2025",
-      skills: ["Deep Learning", "Neural Networks", "TensorFlow"],
-    },
-    {
-      name: "Computer Vision 101",
-      issuer: "Wingspan",
-      date: "October 2025",
-      image: "/certifications/wingspan-cv.jpg",
-      credentialId: "Wingspan-CV-2025",
-      skills: ["Computer Vision", "Image Processing", "AI"],
-    },
-    {
-      name: "Introduction to Robotic Process Automation",
-      issuer: "Wingspan",
-      date: "October 2025",
-      image: "/certifications/wingspan-rpa.jpg",
-      credentialId: "Wingspan-RPA-2025",
-      skills: ["RPA", "Automation", "Process Optimization"],
-    },
-    {
-      name: "Python (Basic)",
-      issuer: "HackerRank",
-      date: "2024",
-      image: "/certifications/hackerrank-python.jpg",
-      credentialId: "HackerRank Badge",
-      skills: ["Python", "Programming", "Problem Solving"],
-    },
-    {
-      name: "JavaScript (Intermediate)",
-      issuer: "HackerRank",
-      date: "2024",
-      image: "/certifications/hackerrank-js.jpg",
-      credentialId: "HackerRank Badge",
-      skills: ["JavaScript", "Web Development", "Programming"],
-    },
-  ]
-
   return (
-    <section id="certifications" className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/30 to-background z-0" />
-
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Certifications & Achievements</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">
-            Professional certifications that validate my expertise and commitment to continuous learning
-          </p>
+    <section id="certifications" className="bg-[#090b09] py-28">
+      <div className="section-shell">
+        <div className="mb-14">
+          <p className="section-kicker mb-5">06 / Continuous learning</p>
+          <h2 className="section-title">Credentials that<br/><span className="text-lime-300">keep me curious.</span></h2>
+          <p className="section-copy mt-5 max-w-2xl text-sm">Training and credentials across cloud, applied AI, software engineering, and cybersecurity.</p>
         </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert, index) => (
-            <Card
-              key={index}
-              className="glass-card border-0 group hover:scale-105 hover:shadow-2xl transition-all duration-300 overflow-hidden"
-            >
-              <div className="relative h-40 overflow-hidden bg-muted">
-                <img
-                  src={cert.image || "/placeholder.svg?height=160&width=400"}
-                  alt={cert.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
-                <Award className="absolute top-4 right-4 h-6 w-6 text-primary" />
-              </div>
-
-              <CardContent className="p-6">
-                <div className="space-y-3">
-                  <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors">
-                    {cert.name}
-                  </h3>
-                  <p className="text-primary font-medium text-sm">{cert.issuer}</p>
-                  <p className="text-muted-foreground text-sm">{cert.date}</p>
-
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {cert.skills.map((skill, skillIndex) => (
-                      <Badge key={skillIndex} variant="secondary" className="text-xs">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t">
-                    <span>ID: {cert.credentialId}</span>
-                    <ExternalLink className="h-3 w-3 group-hover:text-primary transition-colors cursor-pointer" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {credentials.map((item, index) => <motion.article key={item.name} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ delay: (index % 3) * .05 }} className="portfolio-card flex min-h-[155px] gap-4 rounded-2xl p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime-300/10 text-lime-300"><item.icon size={18}/></span>
+            <div><p className="font-mono text-[9px] uppercase tracking-[.16em] text-lime-300">{item.category}</p><h3 className="mt-2 text-sm font-semibold leading-5 text-white">{item.name}</h3><p className="mt-2 text-xs leading-5 text-zinc-500">{item.detail}</p></div>
+          </motion.article>)}
+        </div>
+        <div className="mt-12 border-t border-white/10 pt-7">
+          <p className="section-kicker mb-4">Languages</p>
+          <div className="flex flex-wrap gap-3">
+            <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300">English <span className="text-zinc-500">/ Proficient</span></span>
+            <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300">Hindi <span className="text-zinc-500">/ Native</span></span>
+            <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300">Odia <span className="text-zinc-500">/ Native</span></span>
+          </div>
         </div>
       </div>
     </section>

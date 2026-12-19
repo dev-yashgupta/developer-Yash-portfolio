@@ -1,98 +1,64 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Briefcase, GraduationCap } from "lucide-react"
+"use client"
+
+import { motion } from "motion/react"
+import { BriefcaseBusiness, GraduationCap, BookOpen } from "lucide-react"
+
+const internships = [
+  {
+    title: "AI Pioneers Intern — Machine Learning (BFSI Track)",
+    company: "YuvaIntern · Virtual",
+    period: "Nov 2026 — Present",
+    note: "Expected completion: February 2027",
+    description: "Building applied machine-learning workflows for the Banking, Financial Services, and Insurance domain. Working with structured financial datasets, preprocessing and analysis, predictive model training, and iterative validation against accuracy and error-rate benchmarks.",
+    tags: ["Python", "Data Preprocessing", "Supervised ML", "BFSI"],
+  },
+  {
+    title: "Data Science with Python Analyst Intern",
+    company: "Virtual Internship",
+    period: "Nov 2026 — Present",
+    note: "Expected completion: December 2026",
+    description: "Developing modular Python pipelines for preprocessing, exploratory data analysis, and automated metric reporting. Translating quantitative findings into concise technical documentation and reproducible scripts.",
+    tags: ["Python", "Pandas", "EDA", "Data Pipelines"],
+  },
+]
+
+const education = [
+  { title: "Master of Computer Applications (MCA)", school: "Chandigarh University · Mohali, India", period: "June 2025 — April 2027 (Expected)", detail: "Postgraduate study in computer applications, software engineering, and applied computing." },
+  { title: "Bachelor of Science — Mathematics", school: "College of Arts, Science and Technology · Odisha, India", period: "December 2021 — February 2025", detail: "Undergraduate degree in Mathematics." },
+  { title: "Post Graduate Diploma in Computer Applications (PGDCA)", school: "Completed", period: "Completed", detail: "Postgraduate diploma in computer applications." },
+]
 
 export function ExperienceSection() {
-  const experiences = [
-    {
-      type: "work",
-      title: "Self Project",
-      company: "Self",
-      period: "January 2024 - Present",
-      description:
-        "A new platform of short videos with login, profile, discovery, and notification features. Created a vibrant platform for short video sharing, integrating multiple features and ensuring a seamless user experience.",
-      technologies: ["JavaScript", "React", "Node.js", "MongoDB"],
-    },
-    {
-      type: "work",
-      title: "Freelance Web Developer",
-      company: "Freelance",
-      period: "January 2023 - May 2023",
-      description:
-        "Remote web development services, focusing on various client projects. Built landing pages and simple dashboards for 3 clients. Optimized front-end performance and mobile responsiveness. Improved SEO and accessibility standards.",
-      technologies: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
-    },
-    {
-      type: "education",
-      title: "Master in Computer Application",
-      company: "Chandigarh University",
-      period: "August 2025 - Present",
-      description:
-        "Pursuing Master's degree in Computer Application, focusing on advanced software engineering, AI, and modern development practices.",
-      technologies: ["Data Structures", "Algorithms", "AI/ML", "Software Engineering"],
-    },
-  ]
-
   return (
-    <section id="experience" className="py-20 bg-muted/20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Experience & Education</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">
-            My professional journey and educational background
-          </p>
+    <section id="experience" className="bg-[#090b09] py-28">
+      <div className="section-shell">
+        <div className="mb-16 grid gap-6 md:grid-cols-[1fr_.7fr] md:items-end">
+          <div><p className="section-kicker mb-5">04 / The journey</p><h2 className="section-title">Learning, then<br/><span className="text-lime-300">shipping.</span></h2></div>
+          <p className="section-copy max-w-md text-sm">Internship work, formal study, and hands-on engineering—each adding another layer to the way I build.</p>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-border transform md:-translate-x-0.5" />
+        <div className="mb-20">
+          <div className="mb-7 flex items-center gap-3"><BriefcaseBusiness size={17} className="text-lime-300"/><p className="section-kicker">Internship experience</p></div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {internships.map((item, index) => <motion.article key={item.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ delay: index * .08 }} className="portfolio-card rounded-2xl p-6 md:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3"><span className="font-mono text-[10px] uppercase tracking-[.15em] text-lime-300">{item.period}</span><span className="rounded-full border border-white/10 px-3 py-1 font-mono text-[9px] text-zinc-500">{item.note}</span></div>
+              <h3 className="mt-5 text-xl font-semibold leading-snug text-white">{item.title}</h3><p className="mt-2 text-sm text-zinc-500">{item.company}</p>
+              <p className="mt-5 text-sm leading-7 text-zinc-400">{item.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">{item.tags.map(tag => <span key={tag} className="project-tech-tag">{tag}</span>)}</div>
+            </motion.article>)}
+          </div>
+        </div>
 
-            {experiences.map((exp, index) => (
-              <div
-                key={index}
-                className={`relative flex items-center mb-12 ${
-                  index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-6 md:left-1/2 w-4 h-4 bg-primary rounded-full transform md:-translate-x-2 z-10 flex items-center justify-center">
-                  {exp.type === "work" ? (
-                    <Briefcase className="h-2 w-2 text-primary-foreground" />
-                  ) : (
-                    <GraduationCap className="h-2 w-2 text-primary-foreground" />
-                  )}
-                </div>
-
-                {/* Content */}
-                <div className={`ml-16 md:ml-0 md:w-1/2 ${index % 2 === 0 ? "md:pr-8" : "md:pl-8"}`}>
-                  <Card className="glass-card border-0">
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-2 mb-2">
-                        {exp.type === "work" ? (
-                          <Briefcase className="h-5 w-5 text-primary" />
-                        ) : (
-                          <GraduationCap className="h-5 w-5 text-primary" />
-                        )}
-                        <span className="text-sm text-muted-foreground">{exp.period}</span>
-                      </div>
-
-                      <h3 className="text-xl font-bold mb-1">{exp.title}</h3>
-                      <p className="text-primary font-medium mb-3">{exp.company}</p>
-                      <p className="text-muted-foreground mb-4 leading-relaxed">{exp.description}</p>
-
-                      <div className="flex flex-wrap gap-2">
-                        {exp.technologies.map((tech, techIndex) => (
-                          <Badge key={techIndex} variant="secondary" className="text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-            ))}
+        <div>
+          <div className="mb-7 flex items-center gap-3"><GraduationCap size={18} className="text-lime-300"/><p className="section-kicker">Education</p></div>
+          <div className="grid gap-3 lg:grid-cols-3">
+            {education.map((item, index) => <motion.article key={item.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: index * .06 }} className="portfolio-card rounded-2xl p-6">
+              <BookOpen size={18} className="mb-7 text-lime-300"/>
+              <p className="font-mono text-[9px] uppercase tracking-[.14em] text-zinc-500">{item.period}</p>
+              <h3 className="mt-3 text-lg font-semibold leading-snug text-white">{item.title}</h3>
+              <p className="mt-2 text-xs leading-5 text-lime-200/80">{item.school}</p>
+              <p className="mt-4 text-xs leading-6 text-zinc-500">{item.detail}</p>
+            </motion.article>)}
           </div>
         </div>
       </div>

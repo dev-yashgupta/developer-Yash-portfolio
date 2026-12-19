@@ -1,121 +1,44 @@
 "use client"
 
-import type React from "react"
-import { useState, useEffect, useRef } from "react"
-import { Code, Lightbulb, Users, Zap } from "lucide-react"
+import { motion } from "motion/react"
+import { Code2, BrainCircuit, ShieldCheck, Boxes } from "lucide-react"
+
+const strengths = [
+  { icon: Code2, title: "Backend engineering", description: "REST API design, data modelling, authentication, access control, and production debugging." },
+  { icon: Boxes, title: "Full-stack delivery", description: "End-to-end product work across React, Next.js, Node.js, SQL and NoSQL systems." },
+  { icon: BrainCircuit, title: "Applied AI", description: "Practical ML inference, NLP, computer vision, and fault-tolerant AI workflows." },
+  { icon: ShieldCheck, title: "Reliability & security", description: "Careful validation, role-based authorization, resilient fallbacks, and maintainable code." },
+]
 
 export function AboutSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  const values = [
-    {
-      icon: Code,
-      title: "Clean Code",
-      description: "Writing maintainable, efficient code following best practices",
-    },
-    {
-      icon: Zap,
-      title: "AI Integration",
-      description: "Leveraging ML and AI to create intelligent solutions",
-    },
-    {
-      icon: Users,
-      title: "Collaboration",
-      description: "Strong team player with excellent communication skills",
-    },
-    {
-      icon: Lightbulb,
-      title: "Performance",
-      description: "Building fast, scalable, and responsive applications",
-    },
-  ]
-
   return (
-    <section id="about" ref={sectionRef} className="py-24 relative bg-background">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse floating-animation" />
-        <div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-pulse floating-animation"
-          style={{ animationDelay: "1s" }}
-        />
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-        <div className={`text-center mb-16 ${isVisible ? "fade-in-up" : "opacity-0"}`}>
-          <h2 className="text-4xl font-bold mb-4 text-foreground">About Me</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">
-            I'm a passionate full-stack developer with over 3 years of experience building modern web applications
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
-          <div className="space-y-6">
-            <div
-              className={`bg-card rounded-lg p-8 border border-border ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": "200ms" } as React.CSSProperties}
-            >
-              <img
-                src="https://avatars.githubusercontent.com/u/197498795?v=4"
-                alt="Yash Gupta"
-                className="w-32 h-32 rounded-full mx-auto mb-4 object-cover transition-all duration-300 hover:border-primary/40"
-              />
-              <h3 className="text-xl font-bold text-center mb-2 text-foreground">Yash Gupta</h3>
-              <p className="text-muted-foreground text-center">Software Engineer</p>
+    <section id="about" className="border-t border-white/[.07] bg-[#0c0f0b] py-28">
+      <div className="section-shell">
+        <div className="grid gap-14 lg:grid-cols-[.78fr_1.22fr]">
+          <div>
+            <p className="section-kicker mb-5">01 / Profile</p>
+            <h2 className="section-title max-w-md">Engineering that<br/><span className="text-lime-300">solves something.</span></h2>
+            <div className="mt-9 inline-flex items-center gap-3 border-l-2 border-lime-300 pl-4">
+              <span className="font-mono text-3xl font-semibold text-lime-300">Top 15</span>
+              <span className="max-w-[150px] text-xs leading-5 text-zinc-400">National Finalist · Intel India</span>
             </div>
           </div>
-
-          <div className="space-y-4">
-            <p
-              className={`text-foreground leading-relaxed ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": "400ms" } as React.CSSProperties}
-            >
-              I'm a passionate Software Engineer and AI Innovator with expertise in Artificial Intelligence, Blockchain,
-              Web Development, App Development, and Full-stack Development. I love working with cutting-edge
-              technologies and am always eager to learn and explore new possibilities.
-            </p>
-            <p
-              className={`text-muted-foreground leading-relaxed ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": "600ms" } as React.CSSProperties}
-            >
-              Currently pursuing Master in Computer Application at Chandigarh University. My journey includes building
-              diverse projects from TikTok India clone to AI assistants like Sofia, and developing platforms for social
-              causes like Basti Ki Pathshala Foundation. I believe in creating solutions that make a real impact.
-            </p>
+          <div className="max-w-3xl">
+            <p className="text-xl leading-relaxed text-zinc-200 md:text-2xl">I’m Yash Gupta, a Software Engineer and MCA candidate focused on reliable backend APIs, scalable full-stack web applications, and fault-tolerant AI systems.</p>
+            <p className="section-copy mt-6 text-base">My work moves across Java, JavaScript, Python, React, Node.js, and SQL/NoSQL data modelling. I enjoy owning the full engineering loop—from understanding a problem and shaping the architecture to building, testing, debugging, and refining a working product.</p>
+            <div className="mt-9 grid gap-3 sm:grid-cols-3">
+              <div className="border-t border-white/10 pt-3"><p className="font-mono text-[9px] uppercase tracking-[.15em] text-zinc-500">Currently</p><p className="mt-2 text-sm text-zinc-200">MCA Candidate</p></div>
+              <div className="border-t border-white/10 pt-3"><p className="font-mono text-[9px] uppercase tracking-[.15em] text-zinc-500">Graduation</p><p className="mt-2 text-sm text-zinc-200">April 2027 (Expected)</p></div>
+              <div className="border-t border-white/10 pt-3"><p className="font-mono text-[9px] uppercase tracking-[.15em] text-zinc-500">Based in</p><p className="mt-2 text-sm text-zinc-200">Rourkela, Odisha</p></div>
+            </div>
           </div>
         </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {values.map((value, index) => (
-            <div
-              key={index}
-              className={`text-center space-y-3 ${isVisible ? "fade-in-up stagger-animation" : "opacity-0"}`}
-              style={{ "--stagger-delay": `${800 + index * 100}ms` } as React.CSSProperties}
-            >
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 text-primary">
-                <value.icon className="h-6 w-6" />
-              </div>
-              <h4 className="font-semibold text-foreground">{value.title}</h4>
-              <p className="text-sm text-muted-foreground">{value.description}</p>
-            </div>
-          ))}
+        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {strengths.map((item, index) => <motion.article key={item.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .45, delay: index * .07 }} className="portfolio-card rounded-2xl p-6">
+            <item.icon className="mb-8 text-lime-300" size={22}/>
+            <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-zinc-400">{item.description}</p>
+          </motion.article>)}
         </div>
       </div>
     </section>
